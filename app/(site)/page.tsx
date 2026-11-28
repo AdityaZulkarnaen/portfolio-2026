@@ -7,6 +7,7 @@ import { Clients } from "@/components/sections/clients";
 import { Contact } from "@/components/sections/contact";
 import { Experience } from "@/components/sections/experience";
 import { Stack } from "@/components/sections/stack";
+import { GithubActivity } from "@/components/showcase/github-activity";
 import { Showcase } from "@/components/showcase/showcase";
 import { PageTransition } from "@/components/site/page-transition";
 import { TintZone } from "@/components/site/tint-zone";
@@ -23,6 +24,7 @@ import {
   getTestimonials,
 } from "@/lib/content/queries";
 import { DEFAULT_METRICS } from "@/lib/content/mappers";
+import { githubUsername } from "@/lib/github";
 import { abs, jsonLd, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export default async function HomePage() {
@@ -38,6 +40,8 @@ export default async function HomePage() {
     getTestimonials(),
     getSectionMedia(),
   ]);
+
+  const github = githubUsername(profile?.socials ?? []);
 
   const ld = [
     {
@@ -71,7 +75,12 @@ export default async function HomePage() {
       <RouteSignal />
       <HomeSequence>
         <Hero profile={profile} featured={featured} reel={reel} order={all.map((p) => p.slug)} />
-        <Showcase projects={featured} metrics={profile?.metrics ?? DEFAULT_METRICS} total={all.length} />
+        <Showcase
+          projects={featured}
+          metrics={profile?.metrics ?? DEFAULT_METRICS}
+          total={all.length}
+          activity={github ? <GithubActivity username={github} /> : null}
+        />
       </HomeSequence>
       <TintZone tone="clients">
         <Clients profile={profile} clients={clients} testimonials={testimonials} />

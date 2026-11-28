@@ -1,4 +1,4 @@
-import { ViewTransition, type CSSProperties } from "react";
+import { ViewTransition, type CSSProperties, type ReactNode } from "react";
 
 import { TransitionLink } from "@/components/site/transition-link";
 import { accentOrDefault } from "@/lib/content/format";
@@ -7,7 +7,13 @@ import { projectVideo } from "@/lib/content/video-manifest";
 
 import { WorkCardMedia } from "./work-card-media";
 
-type Props = { projects: Project[]; metrics: Metric[]; total: number };
+type Props = {
+  projects: Project[];
+  metrics: Metric[];
+  total: number;
+  /** Shown under the index link, inside the same section (GitHub activity). */
+  activity?: ReactNode;
+};
 
 type Variant = "big" | "small" | "phone";
 type Item = { project: Project; index: number; variant: Variant };
@@ -121,7 +127,7 @@ function Dots() {
  * (`data-work-lead`), the other cards start scattered (`data-pose`) and settle as they
  * scroll in. Without motion this is exactly the settled layout.
  */
-export function Showcase({ projects, metrics, total }: Props) {
+export function Showcase({ projects, metrics, total, activity }: Props) {
   if (projects.length === 0) return null;
   const years = projects.map((p) => p.year.slice(0, 4)).filter(Boolean).sort();
   const span = years.length === 0 ? "" : years[0] === years.at(-1) ? years[0] : `${years[0]}–${years.at(-1)}`;
@@ -183,6 +189,8 @@ export function Showcase({ projects, metrics, total }: Props) {
           </span>
           <span aria-hidden="true" className="h-px flex-1 origin-left bg-line-strong transition-colors duration-(--dur-base) group-hover/all:bg-lilac-500" />
         </TransitionLink>
+
+        {activity}
       </div>
     </section>
   );

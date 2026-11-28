@@ -15,7 +15,7 @@ function scrollPage(y: number, smooth: boolean) {
 }
 
 /**
- * The page's scrollbar: a thin rail floating at the right edge, 80% of the viewport tall and
+ * The page's scrollbar: a thin rail floating at the right edge, 60% of the viewport tall and
  * centred, with a lilac thumb sized to the visible share of the page. It brightens while the
  * page moves or the pointer is near, and fades back when idle. Drag the thumb, or click the
  * rail to glide there. The native root scrollbar is hidden in site.css; keyboard, wheel and
@@ -123,7 +123,7 @@ export function FloatScrollbar() {
     <div
       ref={railRef}
       aria-hidden="true"
-      className="group/rail fixed top-[10svh] right-1 z-70 h-[80svh] w-4 cursor-pointer touch-none opacity-45 transition-opacity duration-500 select-none hover:opacity-100 data-[active=true]:opacity-100 data-[hidden=true]:hidden pointer-coarse:pointer-events-none pointer-coarse:right-0.5 [html[data-scroll-locked]_&]:opacity-0"
+      className="group/rail fixed top-[20svh] right-1 z-70 h-[60svh] w-4 cursor-pointer touch-none opacity-45 transition-opacity duration-500 select-none hover:opacity-100 data-[active=true]:opacity-100 data-[hidden=true]:hidden pointer-coarse:pointer-events-none pointer-coarse:right-0.5 [html[data-scroll-locked]_&]:opacity-0"
     >
       {/* The rail line. */}
       <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 rounded-full bg-bone-100/12" />
