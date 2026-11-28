@@ -3,6 +3,7 @@ import "./site.css";
 import { Cursor } from "@/components/runtime/cursor";
 import { Preloader } from "@/components/runtime/preloader";
 import { SiteRuntime } from "@/components/runtime/site-runtime";
+import { FloatScrollbar } from "@/components/site/float-scrollbar";
 import { Footer } from "@/components/site/footer";
 import { Grain } from "@/components/site/grain";
 import { Header } from "@/components/site/header";
@@ -25,6 +26,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       <Preloader />
       <SiteRuntime />
       <ScrollProgress />
+      <FloatScrollbar />
       <Header
         shortName={profile?.shortName ?? "Aditya Z"}
         timezone={profile?.timezone ?? "Asia/Jakarta"}

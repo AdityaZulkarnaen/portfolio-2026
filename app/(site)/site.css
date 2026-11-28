@@ -5,8 +5,11 @@
 
 :root {
   interpolate-size: allow-keywords;
-  scrollbar-color: color-mix(in oklab, var(--color-lilac-500) 75%, transparent) var(--color-ink-950);
-  scrollbar-width: thin;
+  /* The page scrollbar is <FloatScrollbar>; the native one is hidden (scrolling still works). */
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
 }
 html {
   scroll-padding-top: var(--spacing-header);
