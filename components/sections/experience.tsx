@@ -344,7 +344,7 @@ export function Experience({
   );
 
   return (
-    <section id="experience" aria-labelledby="exp-title" className="border-t border-line">
+    <section id="experience" aria-labelledby="exp-title">
       <SectionHead
         id="exp-title"
         variant="booth"
@@ -373,7 +373,7 @@ export function Experience({
               key={item.id}
               data-xp-panel
               aria-labelledby={`xp-${item.slug}`}
-              className="relative border-t border-line px-gutter py-[clamp(2.5rem,8vw,4rem)] lg:h-svh lg:pt-[calc(var(--spacing-header)+5.5rem)] lg:pb-[clamp(1.5rem,4svh,3rem)] motion-on:lg:absolute motion-on:lg:inset-0 motion-on:lg:border-t-0 motion-on:lg:not-first:invisible"
+              className="relative border-line px-gutter not-first:border-t py-[clamp(2.5rem,8vw,4rem)] lg:h-svh lg:pt-[calc(var(--spacing-header)+5.5rem)] lg:pb-[clamp(1.5rem,4svh,3rem)] motion-on:lg:absolute motion-on:lg:inset-0 motion-on:lg:border-t-0 motion-on:lg:not-first:invisible"
             >
               <div className="grid h-full min-h-0 grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-[4vw]">
                 <div className="flex min-h-0 flex-col gap-5 lg:col-span-6">

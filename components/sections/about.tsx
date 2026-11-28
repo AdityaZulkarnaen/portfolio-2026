@@ -93,7 +93,7 @@ export function About({ profile }: { profile: Profile | null }) {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="overflow-x-clip border-t border-line px-gutter pt-[clamp(5rem,11vw,10rem)] pb-[clamp(4rem,8vw,8rem)]"
+      className="overflow-x-clip px-gutter pt-[clamp(5rem,11vw,10rem)] pb-[clamp(4rem,8vw,8rem)]"
     >
       <div className="slate flex items-center justify-between gap-4 text-bone-400">
         <h2 id="about-title" className="inline-flex items-center gap-2.5 text-bone-100">

@@ -328,7 +328,7 @@ export function Achievements({
   };
 
   return (
-    <section id="achievements" aria-labelledby="ach-title" className="border-t border-line pb-[clamp(4rem,8vw,8rem)]">
+    <section id="achievements" aria-labelledby="ach-title" className="pb-[clamp(4rem,8vw,8rem)]">
       <SectionHead
         id="ach-title"
         variant="booth"

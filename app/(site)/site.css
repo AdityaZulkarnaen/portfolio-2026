@@ -5,7 +5,7 @@
 
 :root {
   interpolate-size: allow-keywords;
-  scrollbar-color: rgb(236 233 226 / 0.22) var(--color-ink-950);
+  scrollbar-color: color-mix(in oklab, var(--color-lilac-500) 75%, transparent) var(--color-ink-950);
   scrollbar-width: thin;
 }
 html {

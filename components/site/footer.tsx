@@ -36,7 +36,7 @@ export async function Footer({ profile }: { profile: Profile | null }) {
   const wordmark = profile?.wordmarkBottom ?? "ZULKARNAEN";
 
   return (
-    <footer className="relative overflow-clip border-t border-line px-gutter pt-[clamp(4rem,8vw,7rem)] pb-6 [body:has(#contact)_&]:border-t-0 [body:has(#contact)_&]:pt-[clamp(4rem,8vw,7rem)]">
+    <footer className="relative overflow-clip px-gutter pt-[clamp(4rem,8vw,7rem)] pb-6 [body:has(#contact)_&]:pt-[clamp(4rem,8vw,7rem)]">
       {/* Elsewhere: the tagline and the address (home has them in Contact). */}
       <div className={`mb-[clamp(3rem,6vw,5rem)] grid gap-6 md:grid-cols-12 md:gap-x-[4vw] ${OFF_HOME}`}>
         <p className="max-w-[34ch] text-[clamp(1.25rem,1.9vw,1.9rem)] leading-tight tracking-[-0.015em] text-bone-400 md:col-span-7 [&_strong]:font-semibold [&_strong]:text-bone-100">

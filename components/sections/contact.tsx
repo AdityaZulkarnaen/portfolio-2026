@@ -11,7 +11,7 @@ import { CopyEmail } from "./copy-email";
  */
 export function Contact({ profile }: { profile: Profile | null }) {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="border-t border-line px-gutter pt-[clamp(5rem,10vw,10rem)]">
+    <section id="contact" aria-labelledby="contact-title" className="px-gutter pt-[clamp(5rem,10vw,10rem)]">
       <p className="slate text-bone-400">
         {profile?.availability ?? "Open for work"}
       </p>

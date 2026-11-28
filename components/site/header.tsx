@@ -155,8 +155,17 @@ export function Header({ shortName, timezone, location }: Props) {
     unlockScroll("menu");
   };
 
+  const closeMenu = () => {
+    const dialog = dialogRef.current;
+    if (!dialog?.open) return;
+    dialog.close();
+    // The dialog's close event fires a task later; Lenis ignores scrollTo while stopped, so
+    // release the lock now or the jump below never happens.
+    onClose();
+  };
+
   const onSectionClick = (e: MouseEvent<HTMLAnchorElement>, id: SectionId) => {
-    if (dialogRef.current?.open) dialogRef.current.close();
+    closeMenu();
     if (!home) return;
     e.preventDefault();
     if (id === "intro") {
@@ -265,12 +274,13 @@ export function Header({ shortName, timezone, location }: Props) {
         </TransitionLink>
         <button
           type="button"
-          className="slate h-11 text-bone-100 xl:hidden"
+          className="-mr-2.5 grid size-11 place-items-center text-bone-100 xl:hidden"
+          aria-label="Open menu"
           aria-haspopup="dialog"
           aria-expanded={open}
           onClick={openMenu}
         >
-          Menu
+          <Burger open={false} />
         </button>
       </div>
 
@@ -282,18 +292,14 @@ export function Header({ shortName, timezone, location }: Props) {
       >
         <div className="grid min-h-full grid-rows-[auto_1fr_auto] px-gutter pt-[22px] pb-[calc(var(--spacing-gutter)+env(safe-area-inset-bottom))]">
           <div className="flex h-11 items-center justify-between">
-            <span className="slate text-bone-400">Index</span>
-            <button
-              type="button"
-              className="slate h-11 rounded-full px-5 shadow-[inset_0_0_0_1px_var(--color-line-strong)]"
-              onClick={() => dialogRef.current?.close()}
-            >
-              Close
+            <LogoMark className="size-7 text-bone-100" />
+            <button type="button" className="-mr-2.5 grid size-11 place-items-center text-bone-100" aria-label="Close menu" onClick={closeMenu}>
+              <Burger open={open} />
             </button>
           </div>
           <ul className="grid self-center">
             {[...SECTIONS, { id: "contact" as const, label: "Contact" }].map((s, i) => (
-              <li key={s.id} className="overflow-hidden border-b border-line">
+              <li key={s.id} className="overflow-hidden">
                 <TransitionLink
                   href={hrefOf(s.id, home)}
                   transition={transitionOf(s.id)}
@@ -303,9 +309,9 @@ export function Header({ shortName, timezone, location }: Props) {
                 >
                   <span
                     data-menu-item
-                    className="flex items-baseline gap-4 text-[clamp(2.25rem,10vw,4.5rem)] leading-[1] font-light tracking-[-0.04em] lowercase"
+                    className="flex items-baseline gap-4 text-[clamp(3rem,13.5vw,6rem)] leading-[1] font-light tracking-[-0.04em] lowercase"
                   >
-                    <span className="slate text-lilac-500">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="slate text-[13px] text-lilac-500">{String(i + 1).padStart(2, "0")}</span>
                     {s.label}
                   </span>
                 </TransitionLink>
@@ -318,5 +324,16 @@ export function Header({ shortName, timezone, location }: Props) {
         </div>
       </dialog>
     </header>
+  );
+}
+
+/** Two lines that cross into an X when open. */
+function Burger({ open }: { open: boolean }) {
+  const line = "absolute left-0 h-[1.5px] w-full rounded-full bg-current transition-transform duration-500 ease-fluid";
+  return (
+    <span aria-hidden="true" className="relative block h-3 w-6">
+      <span className={`${line} top-0 ${open ? "translate-y-[5.25px] rotate-45" : ""}`} />
+      <span className={`${line} bottom-0 ${open ? "-translate-y-[5.25px] -rotate-45" : ""}`} />
+    </span>
   );
 }

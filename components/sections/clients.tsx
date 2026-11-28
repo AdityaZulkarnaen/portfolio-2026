@@ -45,7 +45,7 @@ export function Clients({ profile, clients, testimonials }: Props) {
     <section
       id="clients"
       aria-labelledby="clients-title"
-      className="border-t border-line px-gutter pt-[clamp(5rem,10vw,9rem)] pb-[clamp(4rem,8vw,8rem)]"
+      className="px-gutter pt-[clamp(5rem,10vw,9rem)] pb-[clamp(4rem,8vw,8rem)]"
     >
       <h2 id="clients-title" className="sr-only">
         Clients and testimonials
