@@ -1,10 +1,10 @@
 name: Supabase keepalive
 
 # A free Supabase project is paused after 7 days without API requests. This makes one tiny
-# read twice a day, independent of Vercel (the /api/keepalive cron is a second line).
+# read every third day, independent of Vercel (the /api/keepalive cron is a second line).
 on:
   schedule:
-    - cron: "17 3,15 * * *"
+    - cron: "17 3 */3 * *"
   workflow_dispatch:
 
 permissions:
