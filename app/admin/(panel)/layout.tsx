@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { LogoMark } from "@/components/site/logo-mark";
+import { COLLECTIONS } from "@/lib/admin/collections";
 import { requireAdmin } from "@/lib/auth/dal";
 
 import { signOut } from "../actions";
@@ -26,6 +27,8 @@ async function Shell({ children }: { children: React.ReactNode }) {
   const links = [
     { href: "/admin", label: "Dashboard" },
     { href: "/admin/projects", label: "Projects" },
+    { href: "/admin/profile", label: "Profile" },
+    ...COLLECTIONS.map((c) => ({ href: `/admin/${c.key}`, label: c.label })),
     { href: "/admin/media", label: "Media" },
     { href: "/admin/messages", label: "Messages", badge: unread ?? 0 },
   ];
@@ -38,7 +41,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
             <LogoMark className="size-7 text-bone-100" />
             <span className="slate">Admin</span>
           </Link>
-          <nav aria-label="Admin" className="flex gap-5">
+          <nav aria-label="Admin" className="flex flex-wrap gap-x-5 gap-y-2">
             {links.map((l) => (
               <Link key={l.href} href={l.href} className="slate flex items-center gap-2 text-bone-400 transition-colors hover:text-bone-100">
                 {l.label}

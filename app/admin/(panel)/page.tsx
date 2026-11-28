@@ -5,12 +5,12 @@ import { requireAdmin } from "@/lib/auth/dal";
 import { RevalidateButton } from "./revalidate-button";
 
 const TABLES = [
-  { table: "projects", label: "Projects" },
-  { table: "experiences", label: "Experience" },
-  { table: "achievements", label: "Awards & teams" },
-  { table: "skills", label: "Skills" },
-  { table: "clients", label: "Clients" },
-  { table: "testimonials", label: "Testimonials" },
+  { table: "projects", href: "/admin/projects", label: "Projects" },
+  { table: "experiences", href: "/admin/experience", label: "Experience" },
+  { table: "achievements", href: "/admin/achievements", label: "Awards & teams" },
+  { table: "skills", href: "/admin/skills", label: "Skills" },
+  { table: "clients", href: "/admin/clients", label: "Clients" },
+  { table: "testimonials", href: "/admin/testimonials", label: "Testimonials" },
 ] as const;
 
 export default async function AdminDashboard() {
@@ -28,8 +28,12 @@ export default async function AdminDashboard() {
         <p className="mt-2 text-bone-400">What is on the site right now.</p>
         <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-line sm:grid-cols-3 lg:grid-cols-6">
           {TABLES.map((t, i) => (
-            <div key={t.table} className="bg-ink-900 p-5">
-              <dt className="slate text-bone-400">{t.label}</dt>
+            <div key={t.table} className="relative bg-ink-900 p-5 transition-colors hover:bg-ink-800">
+              <dt className="slate text-bone-400">
+                <Link href={t.href} className="after:absolute after:inset-0">
+                  {t.label}
+                </Link>
+              </dt>
               <dd className="mt-3 text-3xl font-bold tabular-nums">{counts[i]}</dd>
             </div>
           ))}

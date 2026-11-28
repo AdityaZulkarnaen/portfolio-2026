@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { MEDIA_COLUMNS, toAdminMedia } from "@/lib/admin/media";
 import { requireAdmin } from "@/lib/auth/dal";
@@ -30,18 +31,18 @@ export default async function MediaPage({ searchParams }: PageProps<"/admin/medi
       <Uploader />
       {error ? <p className="mt-6 text-[#ff9b8a]">{error.message}</p> : null}
       <nav aria-label="Folders" className="mt-10 flex flex-wrap gap-2">
-        <a href="/admin/media" aria-current={!current ? "page" : undefined} className="slate rounded-full px-3 py-1.5 text-bone-400 shadow-[inset_0_0_0_1px_var(--color-line)] aria-[current]:bg-bone-100 aria-[current]:text-ink-950">
+        <Link href="/admin/media" aria-current={!current ? "page" : undefined} className="slate rounded-full px-3 py-1.5 text-bone-400 shadow-[inset_0_0_0_1px_var(--color-line)] aria-[current]:bg-bone-100 aria-[current]:text-ink-950">
           All {all.length}
-        </a>
+        </Link>
         {folders.map((f) => (
-          <a
+          <Link
             key={f}
             href={`/admin/media?folder=${encodeURIComponent(f)}`}
             aria-current={current === f ? "page" : undefined}
             className="slate rounded-full px-3 py-1.5 text-bone-400 shadow-[inset_0_0_0_1px_var(--color-line)] aria-[current]:bg-bone-100 aria-[current]:text-ink-950"
           >
             {f}
-          </a>
+          </Link>
         ))}
       </nav>
       <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
