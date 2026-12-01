@@ -105,11 +105,11 @@ function routeOf(pathname: string): Route {
  * - home: a scroll-spy of the sections; a soft lilac marker slides under the one being read.
  *   Scrolling down folds it to that section ("04 Experience"); scrolling up, hovering or
  *   focusing opens it again.
- * - /work: a crumb back home and where you are (Index, with the project count).
- * - /work/[slug]: back to the Index, previous / next project and "03/14 Name"; it folds to the
+ * - /work: a crumb back home and where you are (All works, with the project count).
+ * - /work/[slug]: back to All works, previous / next project and "03/14 Name"; it folds to the
  *   position while scrolling down, like home.
  *
- * Below xl: a Menu button and a full-screen index (sections, the Index, and on a case page its
+ * Below xl: a Menu button and a full-screen index (sections, All works, and on a case page its
  * previous / next).
  */
 export function Header({ shortName, timezone, location, works }: Props) {
@@ -395,7 +395,7 @@ function RouteIsland({ route, total, index, work, prev, next }: WorkNavProps) {
         <li>
           <TransitionLink href="/work" transition="nav-back" className={ISLAND_LINK}>
             <Arrow dir="left" />
-            Index
+            All works
           </TransitionLink>
         </li>
         <li aria-hidden="true" className="mx-1 h-4 w-px bg-line-strong" />
@@ -447,7 +447,7 @@ function RouteIsland({ route, total, index, work, prev, next }: WorkNavProps) {
       <li aria-hidden="true" className="mx-1 h-4 w-px bg-line-strong" />
       <li>
         <TransitionLink href="/work" transition="nav-back" className={ISLAND_HERE} aria-current={route === "index" ? "page" : undefined}>
-          Index
+          All works
           <span className="text-[0.85em] text-lilac-500 tabular-nums">{pad(total)}</span>
         </TransitionLink>
       </li>
@@ -455,7 +455,7 @@ function RouteIsland({ route, total, index, work, prev, next }: WorkNavProps) {
   );
 }
 
-/** Phone menu, under the sections: the Index, and on a case page where you are plus its neighbours. */
+/** Phone menu, under the sections: All works, and on a case page where you are plus its neighbours. */
 function MenuWorks({ route, total, index, work, prev, next, onPick }: WorkNavProps & { onPick: () => void }) {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 border-t border-line pt-5">
@@ -466,7 +466,7 @@ function MenuWorks({ route, total, index, work, prev, next, onPick }: WorkNavPro
         className="group/idx flex items-baseline justify-between gap-4 text-bone-100 aria-[current=page]:text-lilac-300"
         aria-current={route === "index" ? "page" : undefined}
       >
-        <span className="text-2xl font-light tracking-[-0.03em]">All work · Index</span>
+        <span className="text-2xl font-light tracking-[-0.03em]">All works</span>
         <span className="slate text-lilac-500 tabular-nums">{pad(total)} projects</span>
       </TransitionLink>
       {work ? (

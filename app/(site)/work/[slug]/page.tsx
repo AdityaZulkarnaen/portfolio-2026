@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ViewTransition, type CSSProperties } from "react";
+import { Suspense, ViewTransition, type CSSProperties } from "react";
 
 import { SplitReveal } from "@/components/motion/split-reveal";
 import { RouteSignal } from "@/components/runtime/route-signal";
@@ -39,7 +39,27 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   };
 }
 
-export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
+/**
+ * The slug is URL data: it is read inside <Suspense> so the route's shell (page transition,
+ * header) renders without waiting on it. Every case link prefetches with `prefetch={true}`,
+ * which resolves the slug ahead of the click, so the fallback only shows on a cold, direct hit.
+ */
+export default function CasePage({ params }: PageProps<"/work/[slug]">) {
+  return (
+    <PageTransition>
+      <Suspense fallback={<CaseFallback />}>
+        <CaseBody params={params} />
+      </Suspense>
+    </PageTransition>
+  );
+}
+
+/** Holds the hero's space so the footer does not jump up while the case streams in. */
+function CaseFallback() {
+  return <div aria-hidden="true" className="min-h-svh px-gutter pt-[calc(var(--spacing-header)+3rem)]" />;
+}
+
+async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"] }) {
   const { slug } = await params;
   if (slug === EMPTY_SLUG) notFound();
   const [project, all] = await Promise.all([getProject(slug), getAllProjects()]);
@@ -73,14 +93,14 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Work", item: abs("/work") },
+        { "@type": "ListItem", position: 2, name: "All works", item: abs("/work") },
         { "@type": "ListItem", position: 3, name: project.name, item: abs(`/work/${project.slug}`) },
       ],
     },
   ];
 
   return (
-    <PageTransition>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
       <RouteSignal />
       <StageTint accent={accent} scope="page" />
@@ -88,7 +108,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         <header className="mb-[clamp(2.5rem,5vw,5rem)] grid gap-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <TransitionLink href="/work" transition="nav-back" className="slate text-link">
-              ← Index
+              ← All works
             </TransitionLink>
             <p className="slate text-bone-400">
               <span className="text-(--accent) tabular-nums">
@@ -228,6 +248,6 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
           </TransitionLink>
         ) : null}
       </article>
-    </PageTransition>
+    </>
   );
 }

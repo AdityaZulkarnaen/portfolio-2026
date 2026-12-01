@@ -69,6 +69,7 @@ export function Hero({ profile, featured, reel, order }: Props) {
       descriptor={["Software engineer", `Based in ${city}`]}
       roles={roles}
       photos={photos}
+      availability={profile?.availability || "Available for work"}
       devProbe={process.env.NODE_ENV === "development"}
     />
   );

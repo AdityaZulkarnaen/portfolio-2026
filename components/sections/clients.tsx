@@ -296,7 +296,7 @@ function Portrait({ media, large }: { media: Media | null; large: boolean }) {
     );
   }
   return (
-    <div className={frame} data-dev-scroll>
+    <div className={frame} data-dev-scroll suppressHydrationWarning>
       {/* GL: the portrait develops through the scroll wave, graded and faded like the DOM filter + mask. */}
       <PlaneWindow className={`absolute inset-0 ${DEV_MASK}`} behavior="static" look={{ tone: "portrait", fade: "portrait", hover: "figure" }}>
         <Image

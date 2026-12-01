@@ -59,6 +59,8 @@ type Props = {
   roles: string[];
   /** The operator's prints, shuffled left of the reel; empty = none. */
   photos: HeroPhoto[];
+  /** Status line over the call to action ("Available for work"); admin-editable. */
+  availability: string;
   devProbe: boolean;
 };
 
@@ -140,7 +142,7 @@ function Plus({ className }: { className: string }) {
  * the window (and is the GL source), the slide follows the chapter on screen, and a
  * "Now playing: 0X / Project" chip under the window scrolls to that project's card.
  */
-export function HeroProjector({ slides, reel, name, descriptor, roles, photos, devProbe }: Props) {
+export function HeroProjector({ slides, reel, name, descriptor, roles, photos, availability, devProbe }: Props) {
   const [cycled, setIndex] = useState(0);
   const [roleIndex, setRoleIndex] = useState(0);
   const [visible, setVisible] = useState(true);
@@ -278,7 +280,8 @@ export function HeroProjector({ slides, reel, name, descriptor, roles, photos, d
   const slide = slides[index];
   const accent = slide?.accent ?? "var(--color-lilac-500)";
   const prevRole = (roleIndex - 1 + roles.length) % roles.length;
-  const hudLabel = reel ? "Play reel" : "Now showing";
+  // The button inside the window already says "Play reel"; the HUD names what the window is.
+  const hudLabel = reel ? "Showreel" : "Now showing";
 
   const caseLink = slide ? (
     <TransitionLink
@@ -318,7 +321,6 @@ export function HeroProjector({ slides, reel, name, descriptor, roles, photos, d
 
       <div data-seq-out>
         <Plus className="top-[calc(var(--spacing-header)+0.75rem)] right-gutter max-md:hidden" />
-        <Plus className="right-gutter bottom-[clamp(1.25rem,3.2svh,2.75rem)] max-md:hidden" />
       </div>
 
       {/* Top left: where and who. The name is the h1, set lowercase. */}
@@ -494,8 +496,8 @@ export function HeroProjector({ slides, reel, name, descriptor, roles, photos, d
         </div>
       </div>
 
-      {/* Bottom left: the role, large, turning over on its own clock; the one call to action beside it. */}
-      <div data-seq-out className="order-3 flex flex-col items-start gap-6 md:absolute md:bottom-[clamp(1.25rem,3.2svh,2.75rem)] md:left-gutter md:flex-row md:items-end md:gap-[clamp(2rem,4vw,4rem)]">
+      {/* Bottom left: the role, large, turning over on its own clock. */}
+      <div data-seq-out className="order-3 md:absolute md:bottom-[clamp(1.25rem,3.2svh,2.75rem)] md:left-gutter">
         <div>
           <p data-hud-fade className="slate text-bone-400">
             Working as
@@ -523,7 +525,22 @@ export function HeroProjector({ slides, reel, name, descriptor, roles, photos, d
             </span>
           </p>
         </div>
-        <div data-hud-fade className="md:mb-[0.6em]">
+      </div>
+
+      {/* Bottom right, where a Z-read ends and level with the role: the one primary action
+          (solid), its quieter alternative (a text link) and the status that makes it timely. */}
+      <div
+        data-seq-out
+        className="order-4 mt-8 grid justify-items-start gap-4 md:absolute md:right-gutter md:bottom-[clamp(1.25rem,3.2svh,2.75rem)] md:mt-0 md:justify-items-end"
+      >
+        <p data-hud-fade className="slate flex items-center gap-2.5 text-bone-400">
+          <span aria-hidden="true" className="relative grid size-2 place-items-center">
+            <span className="absolute inset-0 rounded-full bg-lilac-500 motion-safe:animate-ping motion-safe:[animation-duration:2.4s]" />
+            <span className="relative size-2 rounded-full bg-lilac-300" />
+          </span>
+          {availability}
+        </p>
+        <div data-hud-fade className="flex flex-wrap items-center gap-x-7 gap-y-4 md:flex-row-reverse">
           <Magnetic strength={0.25}>
             <a
               href="#contact"
@@ -532,14 +549,22 @@ export function HeroProjector({ slides, reel, name, descriptor, roles, photos, d
                 history.replaceState(null, "", "#contact");
                 scrollToTarget("#contact");
               }}
-              className="slate group/cta inline-flex h-11 items-center gap-3 rounded-full pr-4 pl-5 text-bone-100 shadow-[inset_0_0_0_1px_var(--color-line-strong)] transition-[background-color,color,box-shadow] duration-(--dur-fast) ease-fluid hover:bg-bone-100 hover:text-ink-950 hover:shadow-[inset_0_0_0_1px_var(--color-bone-100)]"
+              className="group/cta relative isolate inline-flex h-14 items-center gap-4 overflow-hidden rounded-full bg-bone-100 pr-2 pl-7 text-[0.95rem] font-semibold tracking-[-0.01em] text-ink-950 shadow-[0_18px_40px_-18px_rgb(169_155_255/0.55)] transition-shadow duration-(--dur-base) ease-fluid before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:rounded-full before:bg-lilac-300 before:transition-transform before:duration-(--dur-slow) before:ease-out-expo hover:shadow-[0_22px_50px_-16px_rgb(169_155_255/0.75)] hover:before:scale-x-100 focus-visible:before:scale-x-100"
             >
               Start a project
-              <svg viewBox="0 0 12 12" aria-hidden="true" className="size-3 transition-transform duration-(--dur-base) ease-fluid group-hover/cta:translate-x-0.5">
-                <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-              </svg>
+              <span
+                aria-hidden="true"
+                className="grid size-10 place-items-center rounded-full bg-ink-950 text-bone-100 transition-transform duration-(--dur-base) ease-fluid group-hover/cta:rotate-[-45deg]"
+              >
+                <svg viewBox="0 0 12 12" className="size-3.5">
+                  <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                </svg>
+              </span>
             </a>
           </Magnetic>
+          <TransitionLink href="/work" transition="nav-forward" className="slate link-underline text-bone-100">
+            See all works
+          </TransitionLink>
         </div>
       </div>
 

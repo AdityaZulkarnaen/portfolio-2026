@@ -63,7 +63,7 @@ export function MediaFrame({ media, chrome, behavior, ratio, sizes, address, pre
   const windowRatio = chrome === "phone" ? 9 / 19.5 : ratio;
 
   return (
-    <div data-frame data-dev-scroll={develop || undefined} className={frameClass(chrome)}>
+    <div data-frame data-dev-scroll={develop || undefined} suppressHydrationWarning className={frameClass(chrome)}>
       {chrome === "browser" ? <BrowserBar address={address} /> : null}
       <PlaneWindow className={cn(windowClass(chrome), develop && DEV_MASK)} behavior={scroll ? "scroll" : "static"} style={{ aspectRatio: String(windowRatio) }}>
         {scroll ? (

@@ -81,6 +81,7 @@ export async function GithubActivity({ username }: { username: string }) {
       <figure className="mt-[clamp(2rem,4vw,3rem)]">
         <div
           data-dev-scroll
+          suppressHydrationWarning
           className={DEV_MASK}
           role="img"
           aria-label={`Contribution calendar: ${plural(data.total, "contribution")} over the last year, ${plural(data.activeDays, "active day")}.`}
