@@ -44,7 +44,7 @@ export default async function WorkPage() {
             Index
           </SplitReveal>
           <p className="max-w-[30ch] pb-4 text-lg leading-normal text-bone-400">
-            All {projects.length} reels, from on-chain games to event platforms. Pick one to open the case.
+            All {projects.length} projects, from on-chain games to event platforms. Pick one to open the case.
           </p>
         </header>
         <WorkIndex rows={rows} />

@@ -8,14 +8,14 @@ import { Footer } from "@/components/site/footer";
 import { Grain } from "@/components/site/grain";
 import { Header } from "@/components/site/header";
 import { ScrollProgress } from "@/components/site/scroll-progress";
-import { getProfile } from "@/lib/content/queries";
+import { getAllProjects, getProfile } from "@/lib/content/queries";
 import { MOTION_BOOT_SCRIPT } from "@/lib/motion/boot-script";
 
 /** Guardrail: public pages must be fully static (no cookies/headers/uncached IO). */
 export const ensureStatic = "navigation";
 
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
-  const profile = await getProfile();
+  const [profile, projects] = await Promise.all([getProfile(), getAllProjects()]);
 
   return (
     <>
@@ -31,6 +31,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         shortName={profile?.shortName ?? "Aditya Z"}
         timezone={profile?.timezone ?? "Asia/Jakarta"}
         location={profile?.location ?? "Yogyakarta, Indonesia"}
+        works={projects.map((p) => ({ slug: p.slug, name: p.name }))}
       />
       <main id="main" tabIndex={-1}>
         {children}

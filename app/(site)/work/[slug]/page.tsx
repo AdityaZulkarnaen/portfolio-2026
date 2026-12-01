@@ -91,7 +91,10 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
               ← Index
             </TransitionLink>
             <p className="slate text-bone-400">
-              <span className="text-(--accent)">Reel {reelNumber(index)}</span> · {project.kind} · {project.year}
+              <span className="text-(--accent) tabular-nums">
+                {reelNumber(index)}/{reelNumber(all.length - 1)}
+              </span>{" "}
+              · {project.kind} · {project.year}
             </p>
           </div>
           <SplitReveal as="h1" id="case-title" className="display text-[clamp(3.2rem,11.5vw,14rem)] leading-[0.84] tracking-[-0.045em] wrap-anywhere" type="chars">
