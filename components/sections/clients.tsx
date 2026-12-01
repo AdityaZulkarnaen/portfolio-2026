@@ -64,14 +64,7 @@ export function Clients({ profile, clients, testimonials }: Props) {
                     i === 0 && "flex-col gap-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,4fr)] md:gap-3",
                   )}
                 >
-                  {i === 0 ? (
-                    <h3
-                      data-rise
-                      className="pt-2 text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[0.95] font-light tracking-[-0.04em] text-balance text-bone-100"
-                    >
-                      what they said about Adit
-                    </h3>
-                  ) : null}
+                  {i === 0 ? <QuotesIntro count={quotes.length} /> : null}
                   <QuoteCardView card={card} large={i === 0} />
                 </li>
               ))}
@@ -196,6 +189,28 @@ function CtaCard({ availability }: { availability: string | undefined }) {
   );
 }
 
+/** Left rail beside the lead quote: label on top, the heading, a count pinned level with the card's caption. */
+function QuotesIntro({ count }: { count: number }) {
+  return (
+    <div data-rise className="flex flex-col justify-between gap-8 md:py-[clamp(2rem,3vw,2.75rem)] md:pr-4">
+      <div className="grid gap-5">
+        <p className="slate text-bone-400">Testimonials</p>
+        <h3 className="text-[clamp(2.5rem,4vw,4.25rem)] leading-[0.92] font-light tracking-[-0.045em] text-balance text-bone-100">
+          what they said about <span className="hl">Adit</span>
+        </h3>
+      </div>
+      <p className="flex items-center gap-3 text-bone-400 max-md:hidden">
+        <span className="font-serif text-[2.75rem] leading-none text-lilac-300">{String(count).padStart(2, "0")}</span>
+        <span className="slate leading-snug">
+          voices from clients
+          <br />
+          and teammates
+        </span>
+      </p>
+    </div>
+  );
+}
+
 function QuoteCardView({ card, large }: { card: QuoteCard; large: boolean }) {
   const t = card.kind === "testimonial" ? card.item : null;
   const role = t ? [t.authorRole, t.authorOrg].filter(Boolean).join(" · ") : "Role · Organisation";
@@ -227,13 +242,23 @@ function QuoteCardView({ card, large }: { card: QuoteCard; large: boolean }) {
           )}
         >
           {t ? null : <span className="slate mb-4 block text-lilac-300">Dev placeholder</span>}
+          {/* Oversized serif marks: the opening one hangs above the text, the closing one sits on the last line without growing it. */}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "mb-3 ml-[-0.04em] block h-[0.4em] font-serif leading-none text-lilac-300 select-none",
+              large ? "text-[clamp(8rem,11vw,12rem)]" : "text-[clamp(6rem,7.5vw,8rem)]",
+            )}
+          >
+            &ldquo;
+          </span>
           <p>
-            <span aria-hidden="true" className="font-normal text-lilac-300">
-              &ldquo;
-            </span>
             <span className={cn(t && "font-normal text-bone-100")}>{lead}</span>
             {rest ? ` ${rest}` : null}
-            <span aria-hidden="true" className="font-normal text-lilac-300">
+            <span
+              aria-hidden="true"
+              className="relative top-[0.48em] ml-1 align-top font-serif text-[4em] leading-0 text-lilac-300 select-none"
+            >
               &rdquo;
             </span>
           </p>
