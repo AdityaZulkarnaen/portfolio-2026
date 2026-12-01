@@ -207,19 +207,32 @@ function QuoteCardView({ card, large }: { card: QuoteCard; large: boolean }) {
           large ? "md:min-h-104 md:py-[clamp(2rem,3vw,2.75rem)] md:pl-2" : "md:min-h-64 md:pl-1",
         )}
       >
-        <blockquote
-          className={cn(
-            "max-w-[60ch] leading-[1.55] font-light text-pretty text-bone-100/80",
-            large ? "text-[clamp(1.05rem,1.3vw,1.25rem)]" : "text-[clamp(1rem,1.1vw,1.1rem)]",
-            !t && "text-bone-400",
-          )}
-        >
-          {t ? null : <span className="slate mb-4 block text-lilac-300">Dev placeholder</span>}
-          <p>
-            <span className={cn(t && "font-normal text-bone-100")}>{lead}</span>
-            {rest ? ` ${rest}` : null}
-          </p>
-        </blockquote>
+        <div className="grid gap-6">
+          {large ? (
+            <h3 className="text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[0.95] font-light tracking-[-0.04em] text-balance text-bone-100">
+              what they said about Adit
+            </h3>
+          ) : null}
+          <blockquote
+            className={cn(
+              "max-w-[60ch] leading-[1.55] font-light text-pretty text-bone-100/80",
+              large ? "text-[clamp(1.05rem,1.3vw,1.25rem)]" : "text-[clamp(1rem,1.1vw,1.1rem)]",
+              !t && "text-bone-400",
+            )}
+          >
+            {t ? null : <span className="slate mb-4 block text-lilac-300">Dev placeholder</span>}
+            <p>
+              <span aria-hidden="true" className="font-normal text-lilac-300">
+                &ldquo;
+              </span>
+              <span className={cn(t && "font-normal text-bone-100")}>{lead}</span>
+              {rest ? ` ${rest}` : null}
+              <span aria-hidden="true" className="font-normal text-lilac-300">
+                &rdquo;
+              </span>
+            </p>
+          </blockquote>
+        </div>
         <figcaption className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <span className="grid min-w-0 gap-1.5">
             <span className="slate text-bone-100">{t ? t.authorName : "Name Surname"}</span>
